@@ -348,6 +348,7 @@ footer { padding-block: 2rem; border-top: 1px solid var(--line); color: var(--mu
 .mk.y { background: rgba(111,211,154,.16); color: #6fd39a; } .mk.n { background: rgba(255,122,107,.14); color: #ff7a6b; }
 .cmp-row .tx { font-size: .82rem; color: var(--muted); } .cmp-row .tx.us { color: var(--accent); font-weight: 600; }
 .cmp-row.us-col span:last-child { }
+@media (max-width: 560px) { .cmp-row { grid-template-columns: 1fr 3.4rem 3.4rem; padding: .85rem .9rem; gap: .4rem; } .cmp-row.hd { font-size: .62rem; letter-spacing: .06em; } .cmp-row .tx { font-size: .72rem; } }
 .rep { margin-top: 1.2rem; background: linear-gradient(135deg, #2a2118, #1b1c20 65%); border-radius: 22px; padding: 1.3rem 1.4rem; box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: .9rem; }
 .rep-top { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; flex-wrap: wrap; } .rep-top b { font-size: 1.02rem; } .rep-top small { color: var(--muted); font-size: .8rem; }
 .rep-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
