@@ -21,6 +21,7 @@
   --bg: #111214; --surface: #191b1f; --ink: #eef0f2; --muted: #9aa0a8; --line: rgba(238,240,242,.12);
   --accent: #f0a868; --accent-ink: #1a1006;
   --display: "Archivo", "Inter Tight", system-ui, sans-serif; --sans: "Inter Tight", -apple-system, system-ui, sans-serif;
+  --bouncy: linear(0, 0.063, 0.239, 0.48, 0.73, 0.937, 1.07, 1.124, 1.116, 1.072, 1.024, 0.991, 0.977, 0.979, 0.989, 0.999, 1.004, 1.005, 1.003, 1);
   --spring: linear(0, 0.049, 0.154, 0.28, 0.404, 0.517, 0.615, 0.697, 0.763, 0.817, 0.86, 0.893, 0.918, 0.938, 0.954, 0.965, 0.974, 0.98, 0.985, 0.989, 0.992, 0.994, 0.996, 0.998, 0.999, 1);
   --gut: max(20px, env(safe-area-inset-left, 0px)); --gutR: max(20px, env(safe-area-inset-right, 0px));
   color-scheme: dark;
@@ -330,6 +331,32 @@ footer { padding-block: 2rem; border-top: 1px solid var(--line); color: var(--mu
 .pc p { color: var(--muted); font-size: .92rem; }
 @media (max-width: 560px) { .pc { width: 250px; } }
 @media (prefers-reduced-motion: reduce) { .mrow { flex-wrap: wrap; width: auto; } .mrow [aria-hidden] { display: none; } .marq { mask-image: none; -webkit-mask-image: none; } }
+/* ---------- vs AI ---------- */
+.vs { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(1.5rem, 5vw, 4rem); margin-top: 2.2rem; align-items: start; }
+@media (max-width: 860px) { .vs { grid-template-columns: 1fr; } }
+.vs-copy { display: grid; gap: 1rem; color: var(--muted); font-size: 1.08rem; }
+.vs-copy strong { color: var(--ink); font-weight: 600; }
+.cmp { background: var(--surface); border-radius: 24px; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.cmp-row { display: grid; grid-template-columns: 1fr 5.5rem 5.5rem; align-items: center; gap: .5rem; padding: .95rem 1.2rem; border-top: 1px solid var(--line); opacity: 0; transform: translateX(-18px); transition: opacity .5s ease, transform .9s var(--spring); transition-delay: var(--d); }
+.cmp-row.hd { border-top: 0; font-size: .74rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.cmp-row.hd span:last-child { color: var(--accent); }
+.cmp.in .cmp-row { opacity: 1; transform: none; }
+.cmp-row > span:not(:first-child) { justify-self: center; text-align: center; }
+.cmp-row .t { font-size: .98rem; } .cmp-row .t small { display: block; color: var(--muted); font-size: .84rem; }
+.mk { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .8rem; transform: scale(0); transition: transform .8s var(--bouncy, var(--spring)); transition-delay: calc(var(--d) + .2s); }
+.cmp.in .mk { transform: scale(1); }
+.mk.y { background: rgba(111,211,154,.16); color: #6fd39a; } .mk.n { background: rgba(255,122,107,.14); color: #ff7a6b; }
+.cmp-row .tx { font-size: .82rem; color: var(--muted); } .cmp-row .tx.us { color: var(--accent); font-weight: 600; }
+.cmp-row.us-col span:last-child { }
+.rep { margin-top: 1.2rem; background: linear-gradient(135deg, #2a2118, #1b1c20 65%); border-radius: 22px; padding: 1.3rem 1.4rem; box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: .9rem; }
+.rep-top { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; flex-wrap: wrap; } .rep-top b { font-size: 1.02rem; } .rep-top small { color: var(--muted); font-size: .8rem; }
+.rep-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.rep-stats div { background: rgba(255,255,255,.04); border-radius: 14px; padding: .7rem .8rem; } .rep-stats small { color: var(--muted); font-size: .74rem; display: block; }
+.rep-stats b { font-family: var(--display); font-weight: 800; font-stretch: 110%; font-size: 1.7rem; letter-spacing: -.02em; } .rep-stats .bad { color: #ff7a6b; }
+.rep-bar { display: grid; grid-template-columns: 6.2rem 1fr 2.4rem; gap: .6rem; align-items: center; font-size: .82rem; color: var(--muted); }
+.rep-bar i { height: 10px; border-radius: 9px; background: #4a4f57; display: block; width: var(--w); transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--bouncy, var(--spring)); transition-delay: var(--d); }
+.rep-bar.you i { background: var(--accent); } .rep.in .rep-bar i { transform: scaleX(1); } .rep-bar b { color: var(--ink); text-align: right; font-weight: 600; }
+.rep-note { color: var(--muted); font-size: .76rem; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; } }
 </style>
 </head>
@@ -344,7 +371,7 @@ footer { padding-block: 2rem; border-top: 1px solid var(--line); color: var(--mu
   <div class="wrap hero">
     <h1><span class="ln"><span style="--i:0">Get found.</span></span><span class="ln"><span style="--i:1"><em>Get called.</em></span></span></h1>
     <p>Corner Shop Web gives local shops, trades and cafés everything they need to win customers online: a premium website, a properly set-up Google profile, local search basics and more reviews. We start with a free preview of your site, so you see exactly what you’re getting before you pay anything.</p>
-    <div class="ctas"><a class="btn" href="#contact">Get a Free Preview <span aria-hidden="true">→</span></a><a class="btn ghost" href="#work">See Our Work</a></div>
+    <div class="ctas"><a class="btn" href="#contact">Get Your Free Report <span aria-hidden="true">→</span></a><a class="btn ghost" href="#vsai">Why Not Just Use AI?</a></div>
   </div>
 
   <section id="included" aria-label="What you get">
@@ -485,6 +512,32 @@ footer { padding-block: 2rem; border-top: 1px solid var(--line); color: var(--mu
     </div>
   </section>
 
+  <section id="vsai" aria-label="Why not just use AI">
+    <div class="wrap">
+      <div class="eyebrow">Fair question</div>
+      <h2 class="h2" style="margin-top:.6rem">Couldn’t you build a website with AI? <span>Sure. Here’s what it won’t do.</span></h2>
+      <div class="vs">
+        <div class="vs-copy">
+          <p>AI can make a decent-looking page in minutes. But a website alone doesn’t make your phone ring. <strong>What gets you calls is showing up on Google, looking trustworthy when people check you out, and having more good reviews than the shop down the road.</strong></p>
+          <p>That part takes logins, verification codes, listings on half a dozen sites, and someone keeping it all working every month. That’s what we do, so you can keep doing the work you’re good at.</p>
+          <p>Every project starts with two free things: <strong>a Google visibility report</strong> showing where you rank and what to fix, and <strong>a preview of your new website</strong>, already built with your details.</p>
+          <div class="rep" id="repDemo">
+            <div class="rep-top"><b>Example report: an upholstery shop</b><small>What you get, free</small></div>
+            <div class="rep-stats"><div><small>Google rank</small><b class="bad">#6</b></div><div><small>Reviews</small><b>19</b></div><div><small>Website</small><b class="bad">None</b></div></div>
+            <div class="rep-bar" style="--d:.1s"><span>Top shop</span><i style="--w:100%;--d:.1s"></i><b>71</b></div>
+            <div class="rep-bar" style="--d:.2s"><span>2nd</span><i style="--w:80%;--d:.2s"></i><b>57</b></div>
+            <div class="rep-bar you"><span>This shop</span><i style="--w:27%;--d:.3s"></i><b>19</b></div>
+            <p class="rep-note">Illustration. Your report uses your real Google results.</p>
+          </div>
+        </div>
+        <div class="cmp" id="cmp">
+          <div class="cmp-row hd" style="--d:0s"><span>What you need</span><span>AI builder</span><span>Corner Shop</span></div>
+          <div class="cmp-row" style="--d:0.08s"><span class="t">A good-looking website</span><span><i class="mk y">✓</i></span><span><i class="mk y">✓</i></span></div><div class="cmp-row" style="--d:0.16s"><span class="t">Your Google profile, claimed and filled out<small>Verification, categories, services, real photos</small></span><span><i class="mk n">✕</i></span><span><i class="mk y">✓</i></span></div><div class="cmp-row" style="--d:0.24s"><span class="t">Same details on Apple Maps, Bing, Yelp and Facebook<small>So Google trusts your listing</small></span><span><i class="mk n">✕</i></span><span><i class="mk y">✓</i></span></div><div class="cmp-row" style="--d:0.32s"><span class="t">A review system that runs itself<small>Link and QR card for happy customers</small></span><span><i class="mk n">✕</i></span><span><i class="mk y">✓</i></span></div><div class="cmp-row" style="--d:0.40s"><span class="t">Set up, tested and fixed when it breaks<small>Domain, email, forms, hosting</small></span><span><i class="mk n">✕</i></span><span><i class="mk y">✓</i></span></div><div class="cmp-row" style="--d:0.48s"><span class="t">A monthly report on calls and quote requests<small>Plain numbers, one page</small></span><span><i class="mk n">✕</i></span><span><i class="mk y">✓</i></span></div><div class="cmp-row" style="--d:0.56s"><span class="t">Your time</span><span class="tx">Your evenings</span><span class="tx us">About 30 min</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="work" aria-label="Work">
     <div class="wrap">
       <div class="eyebrow">Concept work</div>
@@ -522,7 +575,7 @@ footer { padding-block: 2rem; border-top: 1px solid var(--line); color: var(--mu
       <div class="eyebrow">How it works</div>
       <h2 class="h2" style="margin-top:.6rem">You see it first. <span>Then you decide.</span></h2>
       <ol class="steps">
-        <li><b>Free preview</b><p>We build a preview of your site using your real details from Google.</p></li>
+        <li><b>Free report &amp; preview</b><p>We show you where you rank on Google, and build a preview of your site with your real details.</p></li>
         <li><b>Your feedback</b><p>Tell us what to change. We swap in your photos, prices and wording.</p></li>
         <li><b>Live in a week</b><p>We launch on your own domain and set up your Google profile, listings and review link.</p></li>
         <li><b>We keep it working</b><p>For $149 a month: hosting, small changes, Google profile posts and a monthly report, so you can focus on the shop.</p></li>
@@ -539,7 +592,7 @@ footer { padding-block: 2rem; border-top: 1px solid var(--line); color: var(--mu
         <div class="tier"><h3>Care plan</h3><div class="price">$149 <span class="per">per month, starting after your site goes live</span></div><div class="plus">Keeps your site and Google profile running</div><ul><li>Hosting, security and backups</li><li>Small changes each month: text, photos, prices, hours (up to 1 hour)</li><li>Monthly Google profile posts</li><li>Review requests to recent customers</li><li>A one-page monthly report</li></ul></div>
         <div class="tier"><h3>Premium</h3><div class="price">From $6,000 <span class="per">one-time build</span></div><div class="plus">Then <b>$149/month</b> Care plan after launch</div><ul><li>Everything in Launch</li><li>Custom features: online estimates, shop or menu</li><li>Scroll stories and motion</li><li>Before-and-after galleries</li></ul></div>
       </div>
-      <p class="note">How it works: you pay once to build your site (Launch or Premium). Once it’s live, the Care plan is $149 a month for hosting, upkeep and small changes. It’s month to month, with no long contract. Bigger changes, like new pages or features, are quoted separately. Every project starts with a free preview.</p>
+      <p class="note">How it works: you pay once to build your site (Launch or Premium). Once it’s live, the Care plan is $149 a month for hosting, upkeep and small changes. It’s month to month, with no long contract. Bigger changes, like new pages or features, are quoted separately. Every project starts with a free Google visibility report and website preview.</p>
     </div>
   </section>
 
@@ -638,6 +691,10 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   new IntersectionObserver(([en]) => { inView = en.isIntersecting; if (inView && !started) { started = true; go(0); } sync(); }, { threshold: .35 }).observe(stage);
   go(0); sync();
 })();
+</script>
+<script>
+(() => { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .25 });
+  ['cmp', 'repDemo'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); }); })();
 </script>
 </body>
 </html>
