@@ -91,6 +91,9 @@ section { padding-block: clamp(4rem, 8vw, 6rem); border-top: 1px solid var(--lin
 .tier .price small { font-size: .9rem; color: var(--muted); font-weight: 500; }
 .tier ul { margin: 0; padding-left: 1.1rem; color: var(--muted); display: grid; gap: .35rem; }
 .note { color: var(--muted); font-size: .9rem; margin-top: 1rem; }
+.nupf { display: inline-flex; align-items: center; gap: .7rem; margin-top: 1.1rem; padding: .7rem 1.1rem .7rem .7rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); background: color-mix(in srgb, var(--accent) 10%, transparent); font-size: .98rem; }
+.nupf-i { width: 28px; height: 28px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: .85rem; }
+@media (max-width: 600px) { .nupf { border-radius: 18px; align-items: flex-start; } }
 .contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 4vw, 3.5rem); align-items: start; }
 .contact-copy { display: grid; gap: 1.1rem; align-content: start; }
 .contact-copy p { color: var(--muted); font-size: 1.05rem; }
@@ -588,12 +591,13 @@ footer { padding-block: 2rem; border-top: 1px solid var(--line); color: var(--mu
     <div class="wrap">
       <div class="eyebrow">Pricing</div>
       <h2 class="h2" style="margin-top:.6rem">Simple packages. <span>No surprises.</span></h2>
+      <div class="nupf"><span class="nupf-i" aria-hidden="true">✓</span><div><b>Nothing up front.</b> You only pay once your site is live and you’re happy with it.</div></div>
       <div class="tiers">
         <div class="tier hot"><span class="tag">Most popular</span><h3>Launch</h3><div class="price">From $1,500 <span class="per">one-time build</span></div><div class="plus">Then <b>$149/month</b> Care plan after launch</div><ul><li>Premium website with a quote or booking form</li><li>Google Business Profile set up and optimized</li><li>Local SEO basics and consistent listings</li><li>Review link and QR code</li><li>Analytics, ready on day one</li></ul></div>
         <div class="tier"><h3>Care plan</h3><div class="price">$149 <span class="per">per month, starting after your site goes live</span></div><div class="plus">Keeps your site and Google profile running</div><ul><li>Hosting, security and backups</li><li>Small changes each month: text, photos, prices, hours (up to 1 hour)</li><li>Monthly Google profile posts</li><li>Review requests to recent customers</li><li>A one-page monthly report</li></ul></div>
         <div class="tier"><h3>Premium</h3><div class="price">From $6,000 <span class="per">one-time build</span></div><div class="plus">Then <b>$149/month</b> Care plan after launch</div><ul><li>Everything in Launch</li><li>Custom features: online estimates, shop or menu</li><li>Scroll stories and motion</li><li>Before-and-after galleries</li></ul></div>
       </div>
-      <p class="note">How it works: you pay once to build your site (Launch or Premium). Once it’s live, the Care plan is $149 a month for hosting, upkeep and small changes. It’s month to month, with no long contract. Bigger changes, like new pages or features, are quoted separately. Every project starts with a free Google visibility report and website preview.</p>
+      <p class="note">How it works: there’s nothing to pay up front. We build your site first, and you pay the one-time build fee (Launch or Premium) only once it’s live and you’re happy with it. After that, the Care plan is $149 a month for hosting, upkeep and small changes. It’s month to month, with no long contract. Bigger changes, like new pages or features, are quoted separately. Every project starts with a free Google visibility report and website preview.</p>
     </div>
   </section>
 
