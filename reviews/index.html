@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review requests · Corner Shop Web</title>
+<meta name="description" content="After every job, your customer gets a thank-you text with a one-tap link to your Google reviews.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#111214;--surface:#191b1f;--surface2:#22252a;--ink:#eef0f2;--muted:#9aa0a8;
+  --line:rgba(238,240,242,.12);--accent:#f0a868;--accent-ink:#1a1006;--ok:#7fd1a0;--bad:#ef7b7b;
+  --display:"Archivo","Inter Tight",system-ui,sans-serif;--sans:"Inter Tight",-apple-system,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans)}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.brand{font:700 18px var(--display);color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--accent)}
+.tag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:4px 10px}
+h1{font:800 clamp(38px,6vw,64px)/1.02 var(--display);font-stretch:85%;letter-spacing:-.02em;margin:40px 0 16px}
+h1 em{font-style:normal;color:var(--accent)}
+h2{font:800 clamp(28px,4vw,40px)/1.1 var(--display);font-stretch:90%;letter-spacing:-.01em;margin:0 0 12px}
+.lede{font-size:20px;color:var(--muted);max-width:640px;margin:0 0 8px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+
+/* demo */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin-top:32px}
+@media (max-width:820px){.demo{grid-template-columns:1fr}}
+.label{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+.phone{background:#000;border:1px solid var(--line);border-radius:34px;padding:14px;max-width:380px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.scr{background:var(--surface);border-radius:24px;height:520px;display:flex;flex-direction:column;overflow:hidden}
+.bar{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font:700 14px var(--display);color:var(--accent);flex:none}
+.bar b{display:block;font-size:15px}.bar small{color:var(--muted);font-size:12px}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+.m{max-width:82%;padding:9px 12px;border-radius:16px;font-size:15px;line-height:1.4;animation:pop .25s ease-out}
+.m.in{background:var(--surface2);align-self:flex-start;border-bottom-left-radius:4px}
+.m.out{background:#2f6fec;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.m.sys{align-self:center;background:none;color:var(--muted);font-size:13px;text-align:center;padding:4px}
+.typing{align-self:flex-start;background:var(--surface2);border-radius:16px;padding:10px 14px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.chips{padding:10px 12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;min-height:58px}
+.chip{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:7px 12px;font:500 14px var(--sans);cursor:pointer}
+.chip:hover,.chip:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.call{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:14px;text-align:center;padding:20px}
+.call .big{width:84px;height:84px;font-size:30px}
+.call p{margin:0;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:99px;padding:13px 22px;font:700 16px var(--sans);cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.ring{animation:ring 1s infinite}
+
+.owner{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;min-height:200px}
+.empty{color:var(--muted);font-size:15px}
+.lead{border-left:3px solid var(--accent);padding:4px 0 4px 14px;animation:pop .3s ease-out}
+.lead h3{margin:0 0 8px;font:700 18px var(--display)}
+.lead dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:15px}
+.lead dt{color:var(--muted)}.lead dd{margin:0}
+.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;margin-left:6px;background:rgba(127,209,160,.15);color:var(--ok)}
+.badge.wait{background:rgba(240,168,104,.15);color:var(--accent)}
+.compare{margin-top:18px;font-size:15px;color:var(--muted)}
+.compare b{color:var(--ink)}
+
+/* steps, calc */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+@media (max-width:820px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card .n{font:800 28px var(--display);color:var(--accent)}
+.card h3{margin:6px 0 6px;font:700 19px var(--display)}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;margin-top:24px;align-items:center}
+@media (max-width:820px){.calc{grid-template-columns:1fr}}
+.field{margin-bottom:18px}
+.field label{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
+.field output{font-weight:600;color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.result{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+.result .big{font:800 clamp(40px,6vw,56px)/1 var(--display);color:var(--accent);margin:8px 0}
+.result p{margin:0;color:var(--muted);font-size:15px}
+.fine{font-size:13px;color:var(--muted);margin-top:14px}
+.price{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px}
+.price .amt{font:800 44px/1 var(--display)}.price .amt small{font:500 16px var(--sans);color:var(--muted)}
+.price ul{margin:10px 0 0;padding-left:18px;color:var(--muted)}
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes ring{0%,100%{transform:rotate(0)}10%,30%{transform:rotate(-12deg)}20%,40%{transform:rotate(12deg)}50%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+/* review demo additions */
+.jobs{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.job{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.job b{display:block;font-size:15px}.job small{color:var(--muted);font-size:13px}
+.job .chip{flex:none}
+.job.done{opacity:.55}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.stat .v{font:800 26px/1.1 var(--display)}.stat .k{font-size:12px;color:var(--muted)}
+.stat .v.bump{color:var(--ok);animation:pop .3s ease-out}
+.feed{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.ev{font-size:14px;padding:8px 12px;border-left:3px solid var(--accent);background:var(--bg);border-radius:0 10px 10px 0;animation:pop .3s ease-out}
+.ev.good{border-color:var(--ok)}.ev.alert{border-color:var(--bad)}
+.m a{color:#9cc2ff;word-break:break-all}
+.gbox{flex:1;display:flex;flex-direction:column;background:#fff;color:#202124;padding:18px 16px;gap:12px;overflow:auto}
+.gbox .gh{display:flex;align-items:center;gap:10px}
+.gbox .gl{font:700 15px Arial,sans-serif}
+.gbox .gs{font-size:12px;color:#5f6368}
+.stars{display:flex;gap:6px}
+.stars button{background:none;border:0;font-size:34px;line-height:1;color:#dadce0;cursor:pointer;padding:0}
+.stars button.on{color:#fbbc04}
+.gbox textarea{width:100%;min-height:84px;border:1px solid #dadce0;border-radius:8px;padding:10px;font:14px Arial,sans-serif;resize:none}
+.gbtn{align-self:flex-end;background:#1a73e8;color:#fff;border:0;border-radius:18px;padding:9px 20px;font:600 14px Arial,sans-serif;cursor:pointer}
+.gbtn:disabled{background:#c6d4ea;cursor:default}
+.gnote{font-size:12px;color:#5f6368}
+.rule{margin-top:16px;font-size:14px;color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
+.rule b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="https://cornershopweb.com">Corner Shop <span>Web</span></a>
+  <span class="tag">Live demo</span>
+</header>
+
+<section>
+  <h1>Happy customers forget to review.<br><em>A text after every job fixes that.</em></h1>
+  <p class="lede">When a job is done, the customer gets a thank-you text from <b data-shop>your shop</b> with a one-tap link to your Google reviews. You see every new review, and anyone with a problem can reply straight to you.</p>
+
+  <div class="demo">
+    <div>
+      <p class="label">What your customer sees</p>
+      <div class="phone"><div class="scr" id="scr"></div></div>
+    </div>
+    <div>
+      <p class="label">What you see</p>
+      <div class="owner">
+        <div class="stats">
+          <div class="stat"><div class="v" id="sRating">4.7</div><div class="k">Google rating</div></div>
+          <div class="stat"><div class="v" id="sCount">42</div><div class="k">Google reviews</div></div>
+          <div class="stat"><div class="v" id="sSent">0</div><div class="k">Requests sent</div></div>
+        </div>
+        <p class="label" style="margin-bottom:6px">Today's finished jobs</p>
+        <div class="jobs" id="jobs"></div>
+        <div class="feed" id="feed"></div>
+      </div>
+      <p class="compare">Press <b>Job done</b> on a customer to send their thank-you text, then play the customer on the phone.</p>
+    </div>
+  </div>
+  <div class="rule"><b>Every customer gets the same link.</b> Google's rules don't allow asking only happy customers for reviews, so we never filter anyone out. Anyone who had a problem can also reply to the text, and it comes straight to you so you can make it right.</div>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <p class="lede">Nothing new to learn. One tap, or none.</p>
+  <div class="grid3">
+    <div class="card"><div class="n">1</div><h3>You finish a job</h3><p>Tap "Job done", or text the customer's number to your review line. If your shop software can export the day's invoices, we can pick them up automatically.</p></div>
+    <div class="card"><div class="n">2</div><h3>They get a thank-you text</h3><p>A short, friendly text from your shop with a one-tap link to your Google review page. One reminder two days later if they haven't left one, then nothing more.</p></div>
+    <div class="card"><div class="n">3</div><h3>You see what happens</h3><p>New reviews show up for you to read and reply to. If a customer replies with a problem, it comes straight to your phone.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Where your reviews could be in six months</h2>
+  <p class="lede">Move the sliders to match your shop.</p>
+  <div class="calc">
+    <div>
+      <div class="field"><label for="c1">Jobs you finish in a month <output id="o1"></output></label><input type="range" id="c1" min="10" max="400" step="5" value="80"></div>
+      <div class="field"><label for="c2">Share who leave a review when asked <output id="o2"></output></label><input type="range" id="c2" min="5" max="40" step="1" value="12"></div>
+      <div class="field"><label for="c3">Google reviews you have now <output id="o3"></output></label><input type="range" id="c3" min="0" max="500" step="1" value="42"></div>
+    </div>
+    <div class="result">
+      <p>Google reviews in six months</p>
+      <div class="big" id="res">0</div>
+      <p id="res2"></p>
+    </div>
+  </div>
+  <p class="fine">An estimate from your own numbers, not a promise. How many people leave a review varies a lot by trade and by customer. Recent reviews also count: people and Google both notice a shop with reviews from this month.</p>
+</section>
+
+<section>
+  <div class="price">
+    <div>
+      <div class="amt">$49<small> / month</small></div>
+      <ul>
+        <li>Set up for you, with your shop's name and your Google review link</li>
+        <li>Unlimited requests, one reminder each, no spam</li>
+        <li>Free for the first 14 days. Cancel anytime.</li>
+      </ul>
+    </div>
+    <a class="btn" id="cta" href="mailto:aravind@cornershopweb.com?subject=Review%20requests">I'd like this for my shop</a>
+  </div>
+</section>
+
+<footer>
+  Corner Shop Web · <a href="https://cornershopweb.com">cornershopweb.com</a> · This page is a demo. Nothing is sent, and the Google review form here is a stand-in, not Google's.
+</footer>
+</div>
+
+<script>
+(() => {
+  const q = new URLSearchParams(location.search);
+  const SHOP = (q.get('shop') || "Mike's Auto Repair").slice(0, 40);
+  const OWNER = (q.get('owner') || '').slice(0, 20);
+  let count = Math.max(0, Math.min(5000, parseInt(q.get('reviews'), 10) || 42));
+  let rating = Math.max(1, Math.min(5, parseFloat(q.get('rating')) || 4.7));
+  const initials = SHOP.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'S';
+  document.querySelectorAll('[data-shop]').forEach(el => el.textContent = SHOP);
+  if (q.get('shop')) document.title = SHOP + ' · Review requests demo';
+  document.getElementById('cta').href = 'mailto:aravind@cornershopweb.com?subject=' + encodeURIComponent('Review requests for ' + SHOP);
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 150) : ms));
+  const scr = $('scr'), jobsEl = $('jobs'), feed = $('feed');
+  // Jobs and the sample complaint change with the trade: ?trade=auto|concrete|tree|fence|upholstery,
+  // or guessed from the shop name.
+  const TRADES = {
+    auto: { jobs: ['Brake pads and rotors', 'Check engine light, O2 sensor', 'Oil change and tire rotation'], issue: 'The car still pulls a little to the left.' },
+    concrete: { jobs: ['New driveway, 600 sq ft', 'Stamped patio', 'Sidewalk replacement'], issue: 'There’s a crack starting near the garage end.' },
+    tree: { jobs: ['Oak removal and stump grinding', 'Pine trimming over the roof', 'Storm cleanup'], issue: 'A few branches got left in the back corner.' },
+    fence: { jobs: ['Cedar privacy fence, 140 ft', 'Gate repair', 'Chain-link replacement'], issue: 'The gate latch doesn’t catch all the way.' },
+    upholstery: { jobs: ['Sofa reupholstery', 'Truck seat repair', 'Dining chairs, set of 6'], issue: 'One cushion seam is already coming loose.' },
+  };
+  const guess = /concrete|cement|pav/i.test(SHOP) ? 'concrete' : /tree|arbor|stump/i.test(SHOP) ? 'tree' : /fenc/i.test(SHOP) ? 'fence' : /upholst|furniture|seat/i.test(SHOP) ? 'upholstery' : 'auto';
+  const T = TRADES[q.get('trade')] || TRADES[guess];
+  const JOBS = [
+    { name: 'Maria G.', job: T.jobs[0], phone: '(555) 013-2207' },
+    { name: 'Dave R.', job: T.jobs[1], phone: '(555) 016-9984' },
+    { name: 'Tasha W.', job: T.jobs[2], phone: '(555) 011-4530' },
+  ];
+  let sent = 0, run = 0, active = null;
+
+  function stats(bumpCount) {
+    $('sRating').textContent = rating.toFixed(1);
+    $('sCount').textContent = count;
+    $('sSent').textContent = sent;
+    if (bumpCount) { const v = $('sCount'); v.classList.remove('bump'); void v.offsetWidth; v.classList.add('bump'); }
+  }
+  function event(cls, html) { const d = document.createElement('div'); d.className = 'ev ' + cls; d.innerHTML = html; feed.prepend(d); }
+
+  function renderJobs() {
+    jobsEl.innerHTML = '';
+    JOBS.forEach((j, i) => {
+      const row = document.createElement('div');
+      row.className = 'job' + (j.sent ? ' done' : '');
+      row.innerHTML = `<div><b>${esc(j.name)}</b><small>${esc(j.job)}</small></div>`;
+      const b = document.createElement('button');
+      b.className = 'chip';
+      b.textContent = j.sent ? 'Text sent ✓' : 'Job done';
+      b.disabled = !!j.sent;
+      b.onclick = () => send(i);
+      row.appendChild(b);
+      jobsEl.appendChild(row);
+    });
+  }
+
+  function idlePhone() {
+    scr.innerHTML = `<div class="call"><div class="av big">📱</div><div><b>Your customer's phone</b><p>Press "Job done" on the right to send a thank-you text.</p></div></div>`;
+  }
+
+  async function send(i) {
+    const my = ++run; const j = JOBS[i]; active = j;
+    j.sent = true; sent++; stats(); renderJobs();
+    if (innerWidth < 820) scr.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    event('', `Thank-you text sent to <b>${esc(j.name)}</b>`);
+    const first = j.name.split(' ')[0];
+    scr.innerHTML = `<div class="bar"><div class="av">${esc(initials)}</div><div><b>${esc(SHOP)}</b><small>Text message</small></div></div><div class="msgs" id="msgs"></div><div class="chips" id="chips"></div>`;
+    await bot(`Hi ${first}, thanks for choosing ${SHOP}${OWNER ? ', this is ' + OWNER : ''}! If you have a minute, a Google review helps a small shop like ours a lot:`, my);
+    if (my !== run) return;
+    link('g.page/r/your-shop/review');
+    await wait(500); if (my !== run) return;
+    add('in', "Anything not right? Just reply here and we'll make it right.");
+    chips([['⭐ Tap the review link', () => review(j, my)], ['Reply: something wasn’t right', () => problem(j, my)], ['Ignore it for now', () => later(j, my)]]);
+  }
+
+  function review(j, my) {
+    let stars = 0;
+    scr.innerHTML = `<div class="gbox">
+      <div class="gh"><div class="av" style="background:#e8f0fe;color:#1a73e8">${esc(initials)}</div><div><div class="gl">${esc(SHOP)}</div><div class="gs">Rate and review · Posting publicly</div></div></div>
+      <div class="stars" id="stars">${[1,2,3,4,5].map(n => `<button aria-label="${n} star${n>1?'s':''}" data-n="${n}">★</button>`).join('')}</div>
+      <textarea id="txt" placeholder="Share details of your own experience at this place"></textarea>
+      <button class="gbtn" id="post" disabled>Post</button>
+      <div class="gnote">Demo stand-in for Google's review form.</div></div>`;
+    scr.querySelectorAll('#stars button').forEach(b => b.onclick = () => {
+      stars = +b.dataset.n;
+      scr.querySelectorAll('#stars button').forEach(x => x.classList.toggle('on', +x.dataset.n <= stars));
+      $('txt').value = stars >= 4 ? `Fast, honest and fair. ${j.job}, done right.` : stars === 3 ? `${j.job} done, but it took longer than I expected.` : `Not happy with how the ${j.job.toLowerCase()} went.`;
+      $('post').disabled = false;
+    });
+    $('post').onclick = () => {
+      if (my !== run) return;
+      rating = (rating * count + stars) / (count + 1); count++;
+      stats(true);
+      event(stars >= 4 ? 'good' : 'alert', `New ${'★'.repeat(stars)} review from <b>${esc(j.name)}</b>: "${esc($('txt').value.slice(0, 90))}"${stars < 4 ? ' · <b>Reply to it today</b>' : ''}`);
+      scr.innerHTML = `<div class="call"><div class="av big" style="color:#fbbc04">★</div><div><b>Review posted</b><p>${esc(j.name)} left ${stars} star${stars>1?'s':''}. It took about 30 seconds.</p></div><button class="btn ghost" id="next">Back to the jobs</button></div>`;
+      $('next').onclick = idlePhone;
+    };
+  }
+
+  async function problem(j, my) {
+    you(T.issue);
+    event('alert', `<b>${esc(j.name)}</b> replied: "${esc(T.issue)}" · <b>Call them back</b> ${esc(j.phone)}`);
+    await bot(`Sorry to hear that, ${j.name.split(' ')[0]}. We'll call you shortly to make it right.`, my);
+    if (my !== run) return;
+    sys('They still have the review link if they want it.');
+    chips([['Back to the jobs', idlePhone]]);
+  }
+
+  async function later(j, my) {
+    document.getElementById('chips').innerHTML = '';
+    sys('Two days later…');
+    await bot(`Hi ${j.name.split(' ')[0]}, just a quick reminder in case you missed it. Thanks again for choosing us!`, my);
+    if (my !== run) return;
+    link('g.page/r/your-shop/review');
+    event('', `One reminder sent to <b>${esc(j.name)}</b>. No more after this.`);
+    chips([['⭐ Tap the review link', () => review(j, my)], ['Back to the jobs', idlePhone]]);
+  }
+
+  function msgs() { return document.getElementById('msgs'); }
+  function add(cls, text) { const m = document.createElement('div'); m.className = 'm ' + cls; m.textContent = text; msgs().appendChild(m); msgs().scrollTop = 1e6; }
+  function link(t) { const m = document.createElement('div'); m.className = 'm in'; m.innerHTML = `<a href="#" onclick="return false">${esc(t)}</a>`; msgs().appendChild(m); msgs().scrollTop = 1e6; }
+  function sys(t) { add('sys', t); }
+  function you(t) { add('out', t); document.getElementById('chips').innerHTML = ''; }
+  async function bot(t, my) {
+    const ty = document.createElement('div'); ty.className = 'typing'; ty.innerHTML = '<i></i><i></i><i></i>';
+    msgs().appendChild(ty); msgs().scrollTop = 1e6;
+    await wait(800 + Math.min(t.length * 10, 900));
+    if (my !== run) return;
+    ty.remove(); add('in', t);
+  }
+  function chips(list) {
+    const c = document.getElementById('chips'); c.innerHTML = '';
+    list.forEach(([t, fn]) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = t; b.onclick = fn; c.appendChild(b); });
+  }
+
+  stats(); renderJobs(); idlePhone();
+
+  // calculator
+  if (q.get('reviews')) $('c3').value = count;
+  function calc() {
+    const a = +$('c1').value, b = +$('c2').value, c = +$('c3').value;
+    $('o1').textContent = a; $('o2').textContent = b + '%'; $('o3').textContent = c;
+    const add6 = Math.round(a * 6 * b / 100);
+    $('res').textContent = (c + add6).toLocaleString('en-US');
+    $('res2').textContent = `about ${add6} new reviews, ${Math.round(add6 / 6)} a month`;
+  }
+  ['c1', 'c2', 'c3'].forEach(id => $(id).addEventListener('input', calc));
+  calc();
+})();
+</script>
+</body>
+</html>
